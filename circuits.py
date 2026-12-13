@@ -35,3 +35,77 @@ def alignment(track, xy):
         error, bounds=(start - 0.02, start + 0.02), method="bounded"
     ).x
     return shift % 1, np.sqrt(error(shift)), error(shift, True)
+
+
+from scipy.ndimage import gaussian_filter1d
+from functools import lru_cache
+
+
+@lru_cache
+class Circuit:
+    def __init__(self, name):
+        self.name = name
+        with np.load(ROOT / f"data/{name}.npz") as db:
+            self.refs = {code: db[code + "_rows"] for code in ("VER", "NOR", "LEC")}
+            self.sectors = {code: db[code + "_sectors"] for code in self.refs}
+            self.errors = {
+                code: float(db[code + "_registration_rmse"]) for code in self.refs
+            }
+            self.offset = float(db["offset"])
+        f, self.length = periodic(
+            np.loadtxt(ROOT / f"data/tracks/{name}.csv", delimiter=",")
+        )
+        self.n = round(self.length / 2.5)
+        self.ds = self.length / self.n
+        grid = np.arange(self.n) / self.n
+        self.road = np.ascontiguousarray(f(grid + self.offset))
+        self.p = self.road[:, :2]
+        d = np.roll(self.p, -1, 0) - np.roll(self.p, 1, 0)
+        self.angle = np.arctan2(d[:, 1], d[:, 0])
+        self.k = np.angle(
+            np.exp(1j * (np.roll(self.angle, -2) - np.roll(self.angle, 2)))
+        ) / (4 * self.ds)
+        height = np.median([r[:, 3] for r in self.refs.values()], axis=0)
+        interp = lambda y: np.interp(grid, np.linspace(0, 1, len(y)), y)
+        self.height = gaussian_filter1d(interp(height), 10, mode="wrap")
+        self.grade = np.gradient(self.height, self.ds)
+        self.drs = (
+            interp(np.median([r[:, 8] for r in self.refs.values()], axis=0)) > 0.5
+        )
+        plan(self)
+
+
+def plan(c):
+    """Solve for a smooth lateral offset under left and right edge constraints."""
+    import osqp
+    from scipy import sparse as sp
+
+    eye = sp.eye(c.n, format="csc")
+    f = eye[np.roll(np.arange(c.n), -1)]
+    diff = f + f.T - 2 * eye
+    normal = np.c_[-np.sin(c.angle), np.cos(c.angle)]
+    # Linearized curvature penalty along the normal, plus roughness regularization.
+    H = diff + sp.diags((c.ds * c.k) ** 2)
+    P = H.T @ H + 0.0001 * (f - eye).T @ (f - eye) + 0.000001 * eye
+    q = H.T @ np.sum((diff @ c.p) * normal, axis=1)
+    solver = osqp.OSQP()
+    solver.setup(
+        P=P.tocsc(),
+        q=q,
+        A=eye,
+        l=2.4 - c.road[:, 2],
+        u=c.road[:, 3] - 2.4,
+        verbose=False,
+        eps_abs=1e-5,
+        eps_rel=1e-5,
+        max_iter=40000,
+    )
+    result = solver.solve(raise_error=True)
+    c.offsets = result.x
+    c.line = c.p + normal * c.offsets[:, None]
+    d = np.roll(c.line, -1, 0) - np.roll(c.line, 1, 0)
+    c.line_angle = np.arctan2(d[:, 1], d[:, 0])
+    c.spacing = np.linalg.norm(d, axis=1) / 2
+    c.k = np.angle(
+        np.exp(1j * (np.roll(c.line_angle, -2) - np.roll(c.line_angle, 2)))
+    ) / (4 * c.spacing)
