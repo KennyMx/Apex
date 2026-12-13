@@ -49,8 +49,8 @@
       "delay_ms": 0,
       "finish": true,
       "progress": 1.0,
-      "p50_us": 3.155,
-      "p99_us": 11.483,
+      "p50_us": 3.105,
+      "p99_us": 14.104,
       "seconds": 81.9135,
       "comparison": {
         "VER": {
@@ -88,11 +88,272 @@
     {
       "model": "ppo",
       "track": "Monza",
+      "delay_ms": 5,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.104,
+      "p99_us": 11.262,
+      "seconds": 81.9096,
+      "comparison": {
+        "VER": {
+          "speed_mae": 10.973263434202234,
+          "speed_rmse": 16.778750289415694,
+          "sectors": [
+            26.477,
+            27.803,
+            27.63
+          ],
+          "reference_s": 79.662
+        },
+        "NOR": {
+          "speed_mae": 10.698797609977856,
+          "speed_rmse": 16.93060062680443,
+          "sectors": [
+            26.375,
+            27.732,
+            27.803
+          ],
+          "reference_s": 79.327
+        },
+        "LEC": {
+          "speed_mae": 10.906211216729558,
+          "speed_rmse": 16.813224238257938,
+          "sectors": [
+            26.41,
+            27.707,
+            27.793
+          ],
+          "reference_s": 79.461
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Monza",
+      "delay_ms": 10,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.104,
+      "p99_us": 12.527,
+      "seconds": 81.8425,
+      "comparison": {
+        "VER": {
+          "speed_mae": 10.898520505802,
+          "speed_rmse": 16.77110555783386,
+          "sectors": [
+            26.443,
+            27.78,
+            27.619
+          ],
+          "reference_s": 79.662
+        },
+        "NOR": {
+          "speed_mae": 10.651487879736386,
+          "speed_rmse": 16.947351574485655,
+          "sectors": [
+            26.342,
+            27.709,
+            27.791
+          ],
+          "reference_s": 79.327
+        },
+        "LEC": {
+          "speed_mae": 10.79241886066804,
+          "speed_rmse": 16.794286466937702,
+          "sectors": [
+            26.376,
+            27.685,
+            27.782
+          ],
+          "reference_s": 79.461
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Monza",
+      "delay_ms": 15,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.095,
+      "p99_us": 12.11,
+      "seconds": 81.8507,
+      "comparison": {
+        "VER": {
+          "speed_mae": 10.908452827488112,
+          "speed_rmse": 16.778603503851922,
+          "sectors": [
+            26.444,
+            27.78,
+            27.626
+          ],
+          "reference_s": 79.662
+        },
+        "NOR": {
+          "speed_mae": 10.674762284864547,
+          "speed_rmse": 16.969462703722066,
+          "sectors": [
+            26.343,
+            27.709,
+            27.798
+          ],
+          "reference_s": 79.327
+        },
+        "LEC": {
+          "speed_mae": 10.82241466977895,
+          "speed_rmse": 16.830982110202868,
+          "sectors": [
+            26.378,
+            27.685,
+            27.788
+          ],
+          "reference_s": 79.461
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Monza",
+      "delay_ms": 20,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.115,
+      "p99_us": 11.829,
+      "seconds": 81.8419,
+      "comparison": {
+        "VER": {
+          "speed_mae": 10.92729072101547,
+          "speed_rmse": 16.788308245983938,
+          "sectors": [
+            26.446,
+            27.779,
+            27.617
+          ],
+          "reference_s": 79.662
+        },
+        "NOR": {
+          "speed_mae": 10.69764424527317,
+          "speed_rmse": 16.978451842737226,
+          "sectors": [
+            26.345,
+            27.708,
+            27.789
+          ],
+          "reference_s": 79.327
+        },
+        "LEC": {
+          "speed_mae": 10.849353953335527,
+          "speed_rmse": 16.848836833647695,
+          "sectors": [
+            26.38,
+            27.683,
+            27.779
+          ],
+          "reference_s": 79.461
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Monza",
+      "delay_ms": 25,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.094,
+      "p99_us": 14.804,
+      "seconds": 81.8586,
+      "comparison": {
+        "VER": {
+          "speed_mae": 10.983624981119254,
+          "speed_rmse": 16.866431776135126,
+          "sectors": [
+            26.443,
+            27.785,
+            27.631
+          ],
+          "reference_s": 79.662
+        },
+        "NOR": {
+          "speed_mae": 10.758075901740336,
+          "speed_rmse": 17.079187921589348,
+          "sectors": [
+            26.341,
+            27.714,
+            27.803
+          ],
+          "reference_s": 79.327
+        },
+        "LEC": {
+          "speed_mae": 10.908430121395792,
+          "speed_rmse": 16.93415998935286,
+          "sectors": [
+            26.376,
+            27.689,
+            27.793
+          ],
+          "reference_s": 79.461
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Monza",
+      "delay_ms": 30,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.105,
+      "p99_us": 12.0,
+      "seconds": 81.86,
+      "comparison": {
+        "VER": {
+          "speed_mae": 11.067958642628378,
+          "speed_rmse": 17.031330807881137,
+          "sectors": [
+            26.451,
+            27.778,
+            27.631
+          ],
+          "reference_s": 79.662
+        },
+        "NOR": {
+          "speed_mae": 10.83180092338882,
+          "speed_rmse": 17.236687266876853,
+          "sectors": [
+            26.35,
+            27.707,
+            27.803
+          ],
+          "reference_s": 79.327
+        },
+        "LEC": {
+          "speed_mae": 10.993897245852043,
+          "speed_rmse": 17.121085987416848,
+          "sectors": [
+            26.384,
+            27.682,
+            27.793
+          ],
+          "reference_s": 79.461
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Monza",
+      "delay_ms": 40,
+      "finish": false,
+      "progress": 0.048,
+      "p50_us": 3.125,
+      "p99_us": 12.937
+    },
+    {
+      "model": "ppo",
+      "track": "Monza",
       "delay_ms": 50,
       "finish": false,
       "progress": 0.0283,
-      "p50_us": 3.315,
-      "p99_us": 9.775
+      "p50_us": 3.09,
+      "p99_us": 3.283
     },
     {
       "model": "ppo",
@@ -100,8 +361,8 @@
       "delay_ms": 100,
       "finish": false,
       "progress": 0.0273,
-      "p50_us": 3.214,
-      "p99_us": 10.624
+      "p50_us": 3.094,
+      "p99_us": 3.241
     },
     {
       "model": "ppo",
@@ -109,17 +370,8 @@
       "delay_ms": 150,
       "finish": false,
       "progress": 0.0326,
-      "p50_us": 3.135,
-      "p99_us": 7.307
-    },
-    {
-      "model": "ppo",
-      "track": "Monza",
-      "delay_ms": 200,
-      "finish": false,
-      "progress": 0.0286,
-      "p50_us": 3.154,
-      "p99_us": 6.165
+      "p50_us": 3.155,
+      "p99_us": 4.824
     },
     {
       "model": "ppo",
@@ -127,8 +379,8 @@
       "delay_ms": 300,
       "finish": false,
       "progress": 0.0291,
-      "p50_us": 3.215,
-      "p99_us": 30.624
+      "p50_us": 3.09,
+      "p99_us": 5.159
     },
     {
       "model": "baseline",
@@ -178,8 +430,8 @@
       "delay_ms": 0,
       "finish": true,
       "progress": 1.0,
-      "p50_us": 3.115,
-      "p99_us": 11.067,
+      "p50_us": 2.984,
+      "p99_us": 16.692,
       "seconds": 65.4212,
       "comparison": {
         "VER": {
@@ -217,11 +469,272 @@
     {
       "model": "ppo",
       "track": "Spielberg",
+      "delay_ms": 5,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 2.995,
+      "p99_us": 12.551,
+      "seconds": 65.4248,
+      "comparison": {
+        "VER": {
+          "speed_mae": 15.014617978534762,
+          "speed_rmse": 20.65398274836483,
+          "sectors": [
+            16.527,
+            28.18,
+            20.719
+          ],
+          "reference_s": 64.314
+        },
+        "NOR": {
+          "speed_mae": 16.479965793895175,
+          "speed_rmse": 21.03698076636457,
+          "sectors": [
+            16.57,
+            28.179,
+            20.675
+          ],
+          "reference_s": 64.718
+        },
+        "LEC": {
+          "speed_mae": 14.735353979799823,
+          "speed_rmse": 18.861685445477253,
+          "sectors": [
+            16.573,
+            28.211,
+            20.641
+          ],
+          "reference_s": 65.044
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Spielberg",
+      "delay_ms": 10,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 2.995,
+      "p99_us": 16.517,
+      "seconds": 65.4452,
+      "comparison": {
+        "VER": {
+          "speed_mae": 15.080478220106132,
+          "speed_rmse": 20.774923821782696,
+          "sectors": [
+            16.529,
+            28.174,
+            20.742
+          ],
+          "reference_s": 64.314
+        },
+        "NOR": {
+          "speed_mae": 16.531666200578037,
+          "speed_rmse": 21.14764077291497,
+          "sectors": [
+            16.572,
+            28.174,
+            20.699
+          ],
+          "reference_s": 64.718
+        },
+        "LEC": {
+          "speed_mae": 14.809909874069335,
+          "speed_rmse": 18.985175580786233,
+          "sectors": [
+            16.575,
+            28.205,
+            20.664
+          ],
+          "reference_s": 65.044
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Spielberg",
+      "delay_ms": 15,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.035,
+      "p99_us": 23.723,
+      "seconds": 65.4935,
+      "comparison": {
+        "VER": {
+          "speed_mae": 15.107653294680018,
+          "speed_rmse": 20.850037041474298,
+          "sectors": [
+            16.538,
+            28.207,
+            20.748
+          ],
+          "reference_s": 64.314
+        },
+        "NOR": {
+          "speed_mae": 16.548356459244076,
+          "speed_rmse": 21.16445571433516,
+          "sectors": [
+            16.582,
+            28.207,
+            20.705
+          ],
+          "reference_s": 64.718
+        },
+        "LEC": {
+          "speed_mae": 14.810615707975659,
+          "speed_rmse": 19.030102809283605,
+          "sectors": [
+            16.585,
+            28.238,
+            20.671
+          ],
+          "reference_s": 65.044
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Spielberg",
+      "delay_ms": 20,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.025,
+      "p99_us": 11.477,
+      "seconds": 65.5101,
+      "comparison": {
+        "VER": {
+          "speed_mae": 15.105212275897584,
+          "speed_rmse": 20.862994578925555,
+          "sectors": [
+            16.543,
+            28.198,
+            20.769
+          ],
+          "reference_s": 64.314
+        },
+        "NOR": {
+          "speed_mae": 16.549541756860798,
+          "speed_rmse": 21.194426675232442,
+          "sectors": [
+            16.586,
+            28.198,
+            20.726
+          ],
+          "reference_s": 64.718
+        },
+        "LEC": {
+          "speed_mae": 14.815399299420626,
+          "speed_rmse": 19.05907898128584,
+          "sectors": [
+            16.589,
+            28.229,
+            20.692
+          ],
+          "reference_s": 65.044
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Spielberg",
+      "delay_ms": 25,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.014,
+      "p99_us": 11.618,
+      "seconds": 65.5201,
+      "comparison": {
+        "VER": {
+          "speed_mae": 15.086052730587571,
+          "speed_rmse": 20.865665031756194,
+          "sectors": [
+            16.551,
+            28.191,
+            20.778
+          ],
+          "reference_s": 64.314
+        },
+        "NOR": {
+          "speed_mae": 16.523660098943186,
+          "speed_rmse": 21.192403061860283,
+          "sectors": [
+            16.595,
+            28.191,
+            20.735
+          ],
+          "reference_s": 64.718
+        },
+        "LEC": {
+          "speed_mae": 14.79815595855271,
+          "speed_rmse": 19.061191912346796,
+          "sectors": [
+            16.598,
+            28.222,
+            20.701
+          ],
+          "reference_s": 65.044
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Spielberg",
+      "delay_ms": 30,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.019,
+      "p99_us": 11.836,
+      "seconds": 65.5364,
+      "comparison": {
+        "VER": {
+          "speed_mae": 15.162365611432909,
+          "speed_rmse": 21.032770663224724,
+          "sectors": [
+            16.563,
+            28.193,
+            20.78
+          ],
+          "reference_s": 64.314
+        },
+        "NOR": {
+          "speed_mae": 16.593518085752436,
+          "speed_rmse": 21.319220568310705,
+          "sectors": [
+            16.607,
+            28.193,
+            20.736
+          ],
+          "reference_s": 64.718
+        },
+        "LEC": {
+          "speed_mae": 14.865641875254143,
+          "speed_rmse": 19.20437805968704,
+          "sectors": [
+            16.61,
+            28.224,
+            20.702
+          ],
+          "reference_s": 65.044
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Spielberg",
+      "delay_ms": 40,
+      "finish": false,
+      "progress": 0.0791,
+      "p50_us": 3.105,
+      "p99_us": 12.737
+    },
+    {
+      "model": "ppo",
+      "track": "Spielberg",
       "delay_ms": 50,
       "finish": false,
       "progress": 0.0421,
-      "p50_us": 3.24,
-      "p99_us": 9.944
+      "p50_us": 3.015,
+      "p99_us": 3.149
     },
     {
       "model": "ppo",
@@ -229,8 +742,8 @@
       "delay_ms": 100,
       "finish": false,
       "progress": 0.0451,
-      "p50_us": 3.215,
-      "p99_us": 5.41
+      "p50_us": 2.98,
+      "p99_us": 5.881
     },
     {
       "model": "ppo",
@@ -238,17 +751,8 @@
       "delay_ms": 150,
       "finish": false,
       "progress": 0.0463,
-      "p50_us": 3.205,
-      "p99_us": 30.482
-    },
-    {
-      "model": "ppo",
-      "track": "Spielberg",
-      "delay_ms": 200,
-      "finish": false,
-      "progress": 0.0559,
-      "p50_us": 6.2,
-      "p99_us": 10.615
+      "p50_us": 3.034,
+      "p99_us": 5.042
     },
     {
       "model": "ppo",
@@ -256,8 +760,8 @@
       "delay_ms": 300,
       "finish": false,
       "progress": 0.0445,
-      "p50_us": 3.205,
-      "p99_us": 4.402
+      "p50_us": 3.015,
+      "p99_us": 82.758
     },
     {
       "model": "baseline",
@@ -307,8 +811,8 @@
       "delay_ms": 0,
       "finish": true,
       "progress": 1.0,
-      "p50_us": 3.155,
-      "p99_us": 11.488,
+      "p50_us": 3.085,
+      "p99_us": 19.899,
       "seconds": 85.1763,
       "comparison": {
         "VER": {
@@ -346,11 +850,272 @@
     {
       "model": "ppo",
       "track": "Silverstone",
+      "delay_ms": 5,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.095,
+      "p99_us": 20.249,
+      "seconds": 85.1284,
+      "comparison": {
+        "VER": {
+          "speed_mae": 17.50711762621452,
+          "speed_rmse": 19.589623388740172,
+          "sectors": [
+            27.472,
+            34.583,
+            23.074
+          ],
+          "reference_s": 86.203
+        },
+        "NOR": {
+          "speed_mae": 17.319246017774862,
+          "speed_rmse": 19.94604574732324,
+          "sectors": [
+            27.476,
+            34.522,
+            23.13
+          ],
+          "reference_s": 86.03
+        },
+        "LEC": {
+          "speed_mae": 18.270934680671665,
+          "speed_rmse": 20.65702253672149,
+          "sectors": [
+            27.653,
+            34.409,
+            23.066
+          ],
+          "reference_s": 87.097
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Silverstone",
+      "delay_ms": 10,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.065,
+      "p99_us": 13.906,
+      "seconds": 85.1275,
+      "comparison": {
+        "VER": {
+          "speed_mae": 17.607454185252934,
+          "speed_rmse": 19.67859069708572,
+          "sectors": [
+            27.478,
+            34.58,
+            23.07
+          ],
+          "reference_s": 86.203
+        },
+        "NOR": {
+          "speed_mae": 17.409952893353502,
+          "speed_rmse": 20.048523943238454,
+          "sectors": [
+            27.482,
+            34.52,
+            23.126
+          ],
+          "reference_s": 86.03
+        },
+        "LEC": {
+          "speed_mae": 18.358682158061843,
+          "speed_rmse": 20.75357367327519,
+          "sectors": [
+            27.659,
+            34.406,
+            23.062
+          ],
+          "reference_s": 87.097
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Silverstone",
+      "delay_ms": 15,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.095,
+      "p99_us": 12.631,
+      "seconds": 85.1227,
+      "comparison": {
+        "VER": {
+          "speed_mae": 17.613392925047908,
+          "speed_rmse": 19.686527643084272,
+          "sectors": [
+            27.472,
+            34.568,
+            23.083
+          ],
+          "reference_s": 86.203
+        },
+        "NOR": {
+          "speed_mae": 17.442271885301505,
+          "speed_rmse": 20.075466492572968,
+          "sectors": [
+            27.475,
+            34.507,
+            23.14
+          ],
+          "reference_s": 86.03
+        },
+        "LEC": {
+          "speed_mae": 18.38024740235402,
+          "speed_rmse": 20.776424466262657,
+          "sectors": [
+            27.653,
+            34.394,
+            23.076
+          ],
+          "reference_s": 87.097
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Silverstone",
+      "delay_ms": 20,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.095,
+      "p99_us": 19.947,
+      "seconds": 85.1471,
+      "comparison": {
+        "VER": {
+          "speed_mae": 17.683376736900374,
+          "speed_rmse": 19.794396328053125,
+          "sectors": [
+            27.477,
+            34.59,
+            23.08
+          ],
+          "reference_s": 86.203
+        },
+        "NOR": {
+          "speed_mae": 17.499850343222466,
+          "speed_rmse": 20.18734637969342,
+          "sectors": [
+            27.481,
+            34.53,
+            23.136
+          ],
+          "reference_s": 86.03
+        },
+        "LEC": {
+          "speed_mae": 18.436196202452578,
+          "speed_rmse": 20.850982123430498,
+          "sectors": [
+            27.658,
+            34.416,
+            23.073
+          ],
+          "reference_s": 87.097
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Silverstone",
+      "delay_ms": 25,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.075,
+      "p99_us": 14.961,
+      "seconds": 85.1976,
+      "comparison": {
+        "VER": {
+          "speed_mae": 17.640777514856396,
+          "speed_rmse": 19.761545943798893,
+          "sectors": [
+            27.524,
+            34.586,
+            23.088
+          ],
+          "reference_s": 86.203
+        },
+        "NOR": {
+          "speed_mae": 17.479990320698455,
+          "speed_rmse": 20.155174530326622,
+          "sectors": [
+            27.528,
+            34.526,
+            23.144
+          ],
+          "reference_s": 86.03
+        },
+        "LEC": {
+          "speed_mae": 18.403722471437273,
+          "speed_rmse": 20.836973656173246,
+          "sectors": [
+            27.705,
+            34.412,
+            23.08
+          ],
+          "reference_s": 87.097
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Silverstone",
+      "delay_ms": 30,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.114,
+      "p99_us": 15.36,
+      "seconds": 85.1993,
+      "comparison": {
+        "VER": {
+          "speed_mae": 17.54715104520449,
+          "speed_rmse": 19.598681853532042,
+          "sectors": [
+            27.53,
+            34.55,
+            23.119
+          ],
+          "reference_s": 86.203
+        },
+        "NOR": {
+          "speed_mae": 17.404394393399176,
+          "speed_rmse": 20.041473758618203,
+          "sectors": [
+            27.534,
+            34.489,
+            23.176
+          ],
+          "reference_s": 86.03
+        },
+        "LEC": {
+          "speed_mae": 18.320802619618018,
+          "speed_rmse": 20.69224318024651,
+          "sectors": [
+            27.712,
+            34.376,
+            23.112
+          ],
+          "reference_s": 87.097
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Silverstone",
+      "delay_ms": 40,
+      "finish": false,
+      "progress": 0.0673,
+      "p50_us": 3.055,
+      "p99_us": 4.742
+    },
+    {
+      "model": "ppo",
+      "track": "Silverstone",
       "delay_ms": 50,
       "finish": false,
       "progress": 0.0336,
-      "p50_us": 3.215,
-      "p99_us": 6.837
+      "p50_us": 3.019,
+      "p99_us": 6.199
     },
     {
       "model": "ppo",
@@ -358,8 +1123,8 @@
       "delay_ms": 100,
       "finish": false,
       "progress": 0.0355,
-      "p50_us": 3.195,
-      "p99_us": 6.578
+      "p50_us": 3.055,
+      "p99_us": 9.489
     },
     {
       "model": "ppo",
@@ -367,17 +1132,8 @@
       "delay_ms": 150,
       "finish": false,
       "progress": 0.0385,
-      "p50_us": 3.145,
-      "p99_us": 4.484
-    },
-    {
-      "model": "ppo",
-      "track": "Silverstone",
-      "delay_ms": 200,
-      "finish": false,
-      "progress": 0.0399,
-      "p50_us": 3.124,
-      "p99_us": 12.579
+      "p50_us": 3.11,
+      "p99_us": 10.77
     },
     {
       "model": "ppo",
@@ -385,8 +1141,8 @@
       "delay_ms": 300,
       "finish": false,
       "progress": 0.0354,
-      "p50_us": 3.245,
-      "p99_us": 61.012
+      "p50_us": 3.055,
+      "p99_us": 4.775
     },
     {
       "model": "baseline",
@@ -436,8 +1192,8 @@
       "delay_ms": 0,
       "finish": true,
       "progress": 1.0,
-      "p50_us": 3.115,
-      "p99_us": 10.585,
+      "p50_us": 3.145,
+      "p99_us": 18.253,
       "seconds": 86.924,
       "comparison": {
         "VER": {
@@ -475,11 +1231,272 @@
     {
       "model": "ppo",
       "track": "Suzuka",
+      "delay_ms": 5,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.165,
+      "p99_us": 30.621,
+      "seconds": 86.8997,
+      "comparison": {
+        "VER": {
+          "speed_mae": 18.229283338489438,
+          "speed_rmse": 21.377884021201844,
+          "sectors": [
+            30.821,
+            39.43,
+            16.649
+          ],
+          "reference_s": 88.197
+        },
+        "NOR": {
+          "speed_mae": 22.899512640365852,
+          "speed_rmse": 25.840191427309048,
+          "sectors": [
+            30.969,
+            39.315,
+            16.616
+          ],
+          "reference_s": 88.489
+        },
+        "LEC": {
+          "speed_mae": 21.382987275628523,
+          "speed_rmse": 24.388845906861043,
+          "sectors": [
+            30.935,
+            39.395,
+            16.57
+          ],
+          "reference_s": 88.786
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Suzuka",
+      "delay_ms": 10,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.165,
+      "p99_us": 14.31,
+      "seconds": 86.8789,
+      "comparison": {
+        "VER": {
+          "speed_mae": 18.38466189361601,
+          "speed_rmse": 21.564135152282148,
+          "sectors": [
+            30.812,
+            39.434,
+            16.633
+          ],
+          "reference_s": 88.197
+        },
+        "NOR": {
+          "speed_mae": 23.052087086696424,
+          "speed_rmse": 25.987462772081205,
+          "sectors": [
+            30.96,
+            39.318,
+            16.601
+          ],
+          "reference_s": 88.489
+        },
+        "LEC": {
+          "speed_mae": 21.547767410474048,
+          "speed_rmse": 24.556778098113615,
+          "sectors": [
+            30.926,
+            39.398,
+            16.555
+          ],
+          "reference_s": 88.786
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Suzuka",
+      "delay_ms": 15,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.155,
+      "p99_us": 25.412,
+      "seconds": 86.8843,
+      "comparison": {
+        "VER": {
+          "speed_mae": 18.374893085766782,
+          "speed_rmse": 21.49806102860719,
+          "sectors": [
+            30.835,
+            39.413,
+            16.637
+          ],
+          "reference_s": 88.197
+        },
+        "NOR": {
+          "speed_mae": 23.023096428125047,
+          "speed_rmse": 25.91399260198887,
+          "sectors": [
+            30.982,
+            39.298,
+            16.604
+          ],
+          "reference_s": 88.489
+        },
+        "LEC": {
+          "speed_mae": 21.510025220942662,
+          "speed_rmse": 24.463141205428155,
+          "sectors": [
+            30.949,
+            39.377,
+            16.559
+          ],
+          "reference_s": 88.786
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Suzuka",
+      "delay_ms": 20,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.155,
+      "p99_us": 37.889,
+      "seconds": 86.9349,
+      "comparison": {
+        "VER": {
+          "speed_mae": 18.39860410535019,
+          "speed_rmse": 21.582524745790675,
+          "sectors": [
+            30.842,
+            39.454,
+            16.639
+          ],
+          "reference_s": 88.197
+        },
+        "NOR": {
+          "speed_mae": 23.03791056903246,
+          "speed_rmse": 25.97688105826564,
+          "sectors": [
+            30.99,
+            39.338,
+            16.607
+          ],
+          "reference_s": 88.489
+        },
+        "LEC": {
+          "speed_mae": 21.53287070206782,
+          "speed_rmse": 24.563005307104138,
+          "sectors": [
+            30.956,
+            39.418,
+            16.561
+          ],
+          "reference_s": 88.786
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Suzuka",
+      "delay_ms": 25,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.145,
+      "p99_us": 17.981,
+      "seconds": 86.9354,
+      "comparison": {
+        "VER": {
+          "speed_mae": 18.405770692467563,
+          "speed_rmse": 21.61826394180544,
+          "sectors": [
+            30.845,
+            39.454,
+            16.637
+          ],
+          "reference_s": 88.197
+        },
+        "NOR": {
+          "speed_mae": 23.041123545763455,
+          "speed_rmse": 25.988213247907396,
+          "sectors": [
+            30.993,
+            39.338,
+            16.604
+          ],
+          "reference_s": 88.489
+        },
+        "LEC": {
+          "speed_mae": 21.545249892251633,
+          "speed_rmse": 24.583749331412655,
+          "sectors": [
+            30.959,
+            39.418,
+            16.559
+          ],
+          "reference_s": 88.786
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Suzuka",
+      "delay_ms": 30,
+      "finish": true,
+      "progress": 1.0,
+      "p50_us": 3.145,
+      "p99_us": 11.298,
+      "seconds": 86.9305,
+      "comparison": {
+        "VER": {
+          "speed_mae": 18.486510421628378,
+          "speed_rmse": 21.75587196299159,
+          "sectors": [
+            30.848,
+            39.461,
+            16.621
+          ],
+          "reference_s": 88.197
+        },
+        "NOR": {
+          "speed_mae": 23.120060522920173,
+          "speed_rmse": 26.089620515511555,
+          "sectors": [
+            30.996,
+            39.346,
+            16.589
+          ],
+          "reference_s": 88.489
+        },
+        "LEC": {
+          "speed_mae": 21.605524125267863,
+          "speed_rmse": 24.688842358155412,
+          "sectors": [
+            30.962,
+            39.425,
+            16.543
+          ],
+          "reference_s": 88.786
+        }
+      }
+    },
+    {
+      "model": "ppo",
+      "track": "Suzuka",
+      "delay_ms": 40,
+      "finish": false,
+      "progress": 0.0539,
+      "p50_us": 3.124,
+      "p99_us": 9.424
+    },
+    {
+      "model": "ppo",
+      "track": "Suzuka",
       "delay_ms": 50,
       "finish": false,
       "progress": 0.0296,
-      "p50_us": 3.169,
-      "p99_us": 6.292
+      "p50_us": 3.125,
+      "p99_us": 3.554
     },
     {
       "model": "ppo",
@@ -487,8 +1504,8 @@
       "delay_ms": 100,
       "finish": false,
       "progress": 0.0292,
-      "p50_us": 3.165,
-      "p99_us": 5.215
+      "p50_us": 3.13,
+      "p99_us": 3.289
     },
     {
       "model": "ppo",
@@ -496,17 +1513,8 @@
       "delay_ms": 150,
       "finish": false,
       "progress": 0.0331,
-      "p50_us": 3.11,
-      "p99_us": 18.286
-    },
-    {
-      "model": "ppo",
-      "track": "Suzuka",
-      "delay_ms": 200,
-      "finish": false,
-      "progress": 0.0311,
-      "p50_us": 3.195,
-      "p99_us": 5.408
+      "p50_us": 3.125,
+      "p99_us": 4.8
     },
     {
       "model": "ppo",
@@ -514,8 +1522,8 @@
       "delay_ms": 300,
       "finish": false,
       "progress": 0.0315,
-      "p50_us": 3.155,
-      "p99_us": 5.951
+      "p50_us": 3.139,
+      "p99_us": 18.0
     }
   ]
 }

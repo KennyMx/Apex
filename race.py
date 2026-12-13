@@ -13,7 +13,7 @@ real = C.c_double
 lib.create.argtypes = [ptr, C.c_int, real]
 lib.create.restype = ptr
 lib.sense.argtypes = [ptr, ptr, ptr]
-lib.advance.argtypes = [ptr, ptr, real, real, ptr, real, C.c_bool]
+lib.advance.argtypes = [ptr, ptr, real, real, ptr, real, C.c_bool, C.c_int]
 lib.advance.restype = lib.sense.restype = None
 
 
@@ -146,12 +146,24 @@ class Race(gym.Env):
     def step(self, a):
         return self.apply(self.control(a))
 
-    def apply(self, command):
+    def apply(self, command, hold=0):
         c = self.c
         prev = self.s[6]
         i = int(self.s[5]) % c.n
+        if hold:
+            lib.advance(
+                self.t,
+                self.addr,
+                *self.last,
+                self.config,
+                c.grade[i],
+                bool(c.drs[i] and self.last[1] > 0.8),
+                hold
+            )
         self.drs = bool(c.drs[i] and command[1] > 0.8)
-        lib.advance(self.t, self.addr, *command, self.config, c.grade[i], self.drs)
+        lib.advance(
+            self.t, self.addr, *command, self.config, c.grade[i], self.drs, 10 - hold
+        )
         self.steps += 1
         dist = self.s[6] - prev
         i = int(self.s[5]) % c.n

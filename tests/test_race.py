@@ -52,7 +52,7 @@ class TestRace(unittest.TestCase):
                 self.assertLess(r["seconds"], lap(baseline, name=name)[0]["seconds"])
 
     def test_delay(self):
-        a, ok = simulate("Monza", baseline, delay=6)
+        a, ok = simulate("Monza", baseline, delay=300)
         self.assertFalse(ok)
         self.assertEqual(compare(Circuit("Monza"), a, "VER")["sectors"][-1], None)
         with self.assertRaises(ValueError):

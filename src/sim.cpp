@@ -98,13 +98,14 @@ extern "C" void sense(Track *t, double *s, float *obs) {
 // friction circle. SI units. State 9..14: lateral velocity, ax, ay, gear,
 // remaining shift interruption, aerodynamic load.
 extern "C" void advance(Track *t, double *s, double steer, double pedal,
-                        const double *setup, double grade, bool drs) {
+                        const double *setup, double grade, bool drs,
+                        int count) {
   const double mass = setup[0], mu = setup[1], power = setup[2], cl = setup[3],
                cd = setup[4];
   constexpr double dt = .005, wheelbase = 3.55, a = 1.93, b = wheelbase - a,
                    g = 9.81;
   double &u = s[3], &v = s[9], &yaw = s[8];
-  for (int j = 0; j < 10; j++) {
+  for (int j = 0; j < count; j++) {
     s[4] += clamp(steer * .48 - s[4], -2.4 * dt, 2.4 * dt);
     const double dynamicPressure = .6 * u * u;
     s[14] = dynamicPressure * cl * (drs ? .86 : 1.);

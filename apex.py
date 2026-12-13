@@ -101,14 +101,14 @@ class Worker(QThread):
 
     def run(self):
         try:
-            name, model, setup, ticks = self.cfg
+            name, model, setup, delay_ms = self.cfg
             stem = MODELS[model]
             fn = (
                 policy(ROOT / f"models/{stem}.onnx", (ROOT / "ort.so").exists())
                 if stem
                 else baseline
             )
-            self.result.emit(simulate(name, fn, setup, ticks))
+            self.result.emit(simulate(name, fn, setup, delay_ms))
         except Exception as error:
             self.result.emit(str(error))
 
@@ -172,7 +172,7 @@ class Window(QMainWindow):
             [DEFAULT[0], DEFAULT[1], DEFAULT[2] / 1000, DEFAULT[3], DEFAULT[4], 0],
             [780, 1.4, 500, 3, 1, 0],
             [980, 2.4, 850, 7, 2, 400],
-            [5, 0.02, 5, 0.1, 0.02, 50],
+            [5, 0.02, 5, 0.1, 0.02, 5],
         ):
             spin = QDoubleSpinBox()
             spin.setRange(low, high)
@@ -279,8 +279,8 @@ class Window(QMainWindow):
             return
         self.pause()
         values = [x.value() for x in self.inputs]
-        delay = round(values.pop() / 50)
-        self.inputs[-1].setValue(delay * 50)
+        delay = round(values.pop() / 5) * 5
+        self.inputs[-1].setValue(delay)
         values[2] *= 1000
         cfg = [self.track.currentText(), self.model.currentText(), values, delay]
         self.status.setText("Computing controls and integrating vehicle dynamics…")
@@ -316,7 +316,7 @@ class Window(QMainWindow):
         self.c = Circuit(name)
         result = lap_time(a[-1, 1]) if finish else f"Departure at {a[-1,0]:.0f} m"
         self.status.setText(
-            f"{name}    /    {model}    /    {values[0]:g} kg    /    μ {values[1]:g}    /    {values[2]/1000:g} kW    /    Lift area {values[3]:g}    /    Drag area {values[4]:g}    /    Delay {delay*50} ms     •     {result}"
+            f"{name}    /    {model}    /    {values[0]:g} kg    /    μ {values[1]:g}    /    {values[2]/1000:g} kW    /    Lift area {values[3]:g}    /    Drag area {values[4]:g}    /    Delay {delay} ms     •     {result}"
         )
         self.reference()
 
@@ -457,7 +457,7 @@ class Window(QMainWindow):
             name, model, vals, delay = json.loads(config)
             ids.append(i)
             items.addItem(
-                f"#{i}   {created} UTC   {name}   {model}   μ {vals[1]:g}   {delay*50} ms   "
+                f"#{i}   {created} UTC   {name}   {model}   μ {vals[1]:g}   {delay} ms   "
                 + ("Finished" if finish else "DNF")
             )
         items.setCurrentRow(0)
@@ -472,7 +472,7 @@ class Window(QMainWindow):
             self.model.setCurrentText(cfg[1])
             vals = cfg[2].copy()
             vals[2] /= 1000
-            for box_, val in zip(self.inputs, vals + [cfg[3] * 50]):
+            for box_, val in zip(self.inputs, vals + [cfg[3]]):
                 box_.setValue(val)
             self.display(cfg, np.load(io.BytesIO(trace), allow_pickle=False), finish)
 
@@ -489,7 +489,7 @@ class Window(QMainWindow):
         QMessageBox.information(
             self,
             "Apex",
-            "Run computes a new trajectory using C++ dynamics. The orange AI adjusts a planned path and speed. Cyan represents a recorded 2024 qualifying lap from OpenF1. Compare by distance for corner analysis or by time for a ghost race.\n\nOverview paths are offset. Corner detail uses approximate registered locations. Human braking is on/off. Simulated brake is a command percentage. Track widths come from TUMFTM and OpenStreetMap contributors. Positions cannot establish the exact line. Car parameters are estimates. Delay rounds to a 50 ms control tick.",
+            "Run computes a new trajectory using C++ dynamics. The orange AI adjusts a planned path and speed. Cyan represents a recorded 2024 qualifying lap from OpenF1. Compare by distance for corner analysis or by time for a ghost race.\n\nOverview paths are offset. Corner detail uses approximate registered locations. Human braking is on/off. Simulated brake is a command percentage. Track widths come from TUMFTM and OpenStreetMap contributors. Positions cannot establish the exact line. Car parameters are estimates. Delay rounds to a 5 ms physics step.",
         )
 
     def closeEvent(self, event):

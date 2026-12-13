@@ -51,11 +51,11 @@ COLUMNS = "distance_m,time_s,x_m,y_m,speed_kmh,throttle_pct,brake_pct,gear,drs,a
 
 
 def simulate(name, run, setup=DEFAULT, delay=0):
-    if not isinstance(delay, int) or not 0 <= delay <= 20:
-        raise ValueError("Expected 0 to 20 delay ticks")
+    if not isinstance(delay, int) or not 0 <= delay <= 400 or delay % 5:
+        raise ValueError("Expected delay in milliseconds, from 0 to 400 in steps of 5")
     e = Race(name, setup)
     x, _ = e.reset(options={"start": 0})
-    queue = deque([(0.0, 0.0)] * delay)
+    queue = deque([(0.0, 0.0)] * (delay // 50))
     trace = []
 
     def sample(cmd, us):
@@ -81,7 +81,7 @@ def simulate(name, run, setup=DEFAULT, delay=0):
         queue.append(e.control(action))
         cmd = queue.popleft()
         trace.append(sample(cmd, us))
-        x, _, done, tr, info = e.apply(cmd)
+        x, _, done, tr, info = e.apply(cmd, (delay % 50) // 5)
         if done or tr:
             break
     trace.append(sample(cmd, us))
@@ -118,7 +118,7 @@ def lap(run, delay=0, name="Monza"):
     times = a[min(20, len(a) - 1) :, 13]
     result = dict(
         track=name,
-        delay_ms=delay * 50,
+        delay_ms=delay,
         finish=finish,
         progress=round(float(a[-1, 0] / c.length), 4),
         p50_us=round(float(np.median(times)), 3),
@@ -142,10 +142,10 @@ if __name__ == "__main__":
     stats = []
     for name in SESSIONS:
         for label, fn, delay in [("baseline", baseline, 0)] + [
-            ("ppo", run, d) for d in [0, 1, 2, 3, 4, 6]
+            ("ppo", run, d) for d in [0, 5, 10, 15, 20, 25, 30, 40, 50, 100, 150, 300]
         ]:
             result, _ = lap(fn, delay, name)
-            print(name, label, delay * 50, result.get("seconds", "DNF"))
+            print(name, label, delay, result.get("seconds", "DNF"))
             stats.append(dict(model=label, **result))
     report = dict(runtime="C++" if args.native else "Python", runs=stats)
     (root / "results/benchmark.json").write_text(json.dumps(report, indent=2))
