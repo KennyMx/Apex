@@ -84,10 +84,11 @@ class View(QWidget):
 
 
 class Map(View):
+    chase = False
     detail = False
 
     def mousePressEvent(self, event):
-        if hasattr(self, "road"):
+        if not self.chase and hasattr(self, "road"):
             i = np.argmin(
                 np.sum(
                     (self.road - [event.position().x(), event.position().y()]) ** 2,
@@ -97,6 +98,10 @@ class Map(View):
             self.seek.emit(i * self.c.ds)
 
     def draw(self, p, w, h):
+        if self.chase:
+            from camera import chase
+
+            return chase(self, p, w, h)
         c = self.c
         for x in range(0, w, 32):
             line(p, [(x, 0), (x, h)], "#1b2430")

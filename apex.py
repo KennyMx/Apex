@@ -192,7 +192,7 @@ class Window(QMainWindow):
         split.addWidget(frame, 7)
         self.map = Map()
         self.map.setMinimumSize(440, 230)
-        self.view = combo(["Circuit", "Corner detail"])
+        self.view = combo(["Circuit", "Corner detail", "Chase camera"])
         self.view.currentIndexChanged.connect(self.zoom)
         self.sync = combo(["Same distance", "Same time"])
         self.sync.currentIndexChanged.connect(self.refresh)
@@ -389,7 +389,8 @@ class Window(QMainWindow):
         self.slider.blockSignals(False)
 
     def zoom(self, index):
-        self.map.detail = bool(index)
+        self.map.detail = index == 1
+        self.map.chase = index == 2
         self.map.update()
 
     def braking(self):
