@@ -1,0 +1,258 @@
+{
+  "apex": {
+    "bytes": 26162,
+    "runs": [
+      {
+        "track": "Monza",
+        "delay_ms": 0,
+        "finish": true,
+        "progress": 1.0,
+        "p50_us": 3.184,
+        "p99_us": 13.131,
+        "seconds": 81.9135,
+        "comparison": {
+          "VER": {
+            "speed_mae": 10.986018470869443,
+            "speed_rmse": 16.61687301128006,
+            "sectors": [
+              26.507,
+              27.782,
+              27.625
+            ],
+            "reference_s": 79.662
+          },
+          "NOR": {
+            "speed_mae": 10.65830959185619,
+            "speed_rmse": 16.732468102093193,
+            "sectors": [
+              26.405,
+              27.71,
+              27.798
+            ],
+            "reference_s": 79.327
+          },
+          "LEC": {
+            "speed_mae": 11.061019001249274,
+            "speed_rmse": 16.692721175329304,
+            "sectors": [
+              26.439,
+              27.686,
+              27.789
+            ],
+            "reference_s": 79.461
+          }
+        }
+      },
+      {
+        "track": "Monza",
+        "delay_ms": 0,
+        "finish": true,
+        "progress": 1.0,
+        "p50_us": 3.164,
+        "p99_us": 12.324,
+        "seconds": 81.9135,
+        "comparison": {
+          "VER": {
+            "speed_mae": 10.986018470869443,
+            "speed_rmse": 16.61687301128006,
+            "sectors": [
+              26.507,
+              27.782,
+              27.625
+            ],
+            "reference_s": 79.662
+          },
+          "NOR": {
+            "speed_mae": 10.65830959185619,
+            "speed_rmse": 16.732468102093193,
+            "sectors": [
+              26.405,
+              27.71,
+              27.798
+            ],
+            "reference_s": 79.327
+          },
+          "LEC": {
+            "speed_mae": 11.061019001249274,
+            "speed_rmse": 16.692721175329304,
+            "sectors": [
+              26.439,
+              27.686,
+              27.789
+            ],
+            "reference_s": 79.461
+          }
+        }
+      },
+      {
+        "track": "Monza",
+        "delay_ms": 0,
+        "finish": true,
+        "progress": 1.0,
+        "p50_us": 3.165,
+        "p99_us": 12.5,
+        "seconds": 81.9135,
+        "comparison": {
+          "VER": {
+            "speed_mae": 10.986018470869443,
+            "speed_rmse": 16.61687301128006,
+            "sectors": [
+              26.507,
+              27.782,
+              27.625
+            ],
+            "reference_s": 79.662
+          },
+          "NOR": {
+            "speed_mae": 10.65830959185619,
+            "speed_rmse": 16.732468102093193,
+            "sectors": [
+              26.405,
+              27.71,
+              27.798
+            ],
+            "reference_s": 79.327
+          },
+          "LEC": {
+            "speed_mae": 11.061019001249274,
+            "speed_rmse": 16.692721175329304,
+            "sectors": [
+              26.439,
+              27.686,
+              27.789
+            ],
+            "reference_s": 79.461
+          }
+        }
+      }
+    ]
+  },
+  "int8": {
+    "bytes": 10986,
+    "runs": [
+      {
+        "track": "Monza",
+        "delay_ms": 0,
+        "finish": true,
+        "progress": 1.0,
+        "p50_us": 4.997,
+        "p99_us": 17.203,
+        "seconds": 81.9165,
+        "comparison": {
+          "VER": {
+            "speed_mae": 11.017134877068033,
+            "speed_rmse": 16.648469829366718,
+            "sectors": [
+              26.51,
+              27.785,
+              27.622
+            ],
+            "reference_s": 79.662
+          },
+          "NOR": {
+            "speed_mae": 10.689650686060435,
+            "speed_rmse": 16.753508487584064,
+            "sectors": [
+              26.408,
+              27.713,
+              27.795
+            ],
+            "reference_s": 79.327
+          },
+          "LEC": {
+            "speed_mae": 11.106213472227413,
+            "speed_rmse": 16.72613977503574,
+            "sectors": [
+              26.442,
+              27.689,
+              27.785
+            ],
+            "reference_s": 79.461
+          }
+        }
+      },
+      {
+        "track": "Monza",
+        "delay_ms": 0,
+        "finish": true,
+        "progress": 1.0,
+        "p50_us": 4.987,
+        "p99_us": 34.56,
+        "seconds": 81.9165,
+        "comparison": {
+          "VER": {
+            "speed_mae": 11.017134877068033,
+            "speed_rmse": 16.648469829366718,
+            "sectors": [
+              26.51,
+              27.785,
+              27.622
+            ],
+            "reference_s": 79.662
+          },
+          "NOR": {
+            "speed_mae": 10.689650686060435,
+            "speed_rmse": 16.753508487584064,
+            "sectors": [
+              26.408,
+              27.713,
+              27.795
+            ],
+            "reference_s": 79.327
+          },
+          "LEC": {
+            "speed_mae": 11.106213472227413,
+            "speed_rmse": 16.72613977503574,
+            "sectors": [
+              26.442,
+              27.689,
+              27.785
+            ],
+            "reference_s": 79.461
+          }
+        }
+      },
+      {
+        "track": "Monza",
+        "delay_ms": 0,
+        "finish": true,
+        "progress": 1.0,
+        "p50_us": 4.977,
+        "p99_us": 13.44,
+        "seconds": 81.9165,
+        "comparison": {
+          "VER": {
+            "speed_mae": 11.017134877068033,
+            "speed_rmse": 16.648469829366718,
+            "sectors": [
+              26.51,
+              27.785,
+              27.622
+            ],
+            "reference_s": 79.662
+          },
+          "NOR": {
+            "speed_mae": 10.689650686060435,
+            "speed_rmse": 16.753508487584064,
+            "sectors": [
+              26.408,
+              27.713,
+              27.795
+            ],
+            "reference_s": 79.327
+          },
+          "LEC": {
+            "speed_mae": 11.106213472227413,
+            "speed_rmse": 16.72613977503574,
+            "sectors": [
+              26.442,
+              27.689,
+              27.785
+            ],
+            "reference_s": 79.461
+          }
+        }
+      }
+    ]
+  }
+}
