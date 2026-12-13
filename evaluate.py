@@ -27,9 +27,9 @@ def policy(path, native):
                 raise RuntimeError("Inference failed")
             return y, us
 
-        import atexit
+        import weakref
 
-        atexit.register(lib.release_policy, handle)
+        weakref.finalize(run, lib.release_policy, handle)
         return run
     opts = ort.SessionOptions()
     opts.intra_op_num_threads = 1
