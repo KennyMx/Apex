@@ -26,7 +26,7 @@ class TestDesktop(unittest.TestCase):
                 w.sync.setCurrentIndex(i % 2)
                 w.braking()
                 self.assertGreater(w.t, 0)
-                for view in range(3):
+                for view in range(4):
                     w.view.setCurrentIndex(view)
                     self.assertFalse(w.grab().isNull())
                 w.toggle()

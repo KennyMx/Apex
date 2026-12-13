@@ -4,6 +4,22 @@ A native Qt desktop application for testing a learned racing controller against 
 
 ![Apex desktop, comparing Monza against Max Verstappen](docs/studio.jpg)
 
+## AX-01 · 3D garage
+
+![Blender render of the AX-01](docs/ax01.jpg)
+
+Choose **3D garage** in the circuit view menu. Drag to orbit, scroll to zoom and double-click to reset. Scrub the lap to inspect the front steering angle, wheel motion and drag-reduction flap. Select **Chase camera** to follow the car along the simulated path.
+
+The [editable Blender model](assets/AX01.blend) uses metres, with +X forward and +Y left. Its 3.55 m wheelbase matches the simulation, with axle centers at +1.93 m and −1.62 m relative to the mass center. Straight-ahead width is 2.00 m and tire diameter is 0.72 m. These are model dimensions. The bodywork is an original design, with orange and cyan finishes to distinguish the two traces. The recorded driver is represented by the same geometry. It is not a reconstruction of a specific constructor's vehicle.
+
+The native renderer uses the indexed mesh in **assets/ax01.npz**. A C++ depth buffer resolves overlapping surfaces. Wheel spin integrates speed under a rolling assumption, steering follows the steering state, and the flap rotates from the DRS flag. The reference car has no recorded steering angle and its spin is estimated from distance. The garage is a visual inspection tool. Adjusting the 3D surface does not recalculate the aerodynamic model.
+
+To rebuild the model and regenerate the packed mesh, use Blender 4.3.2 and run the following from the repository root. This overwrites the generated Blender file, so save manual edits separately.
+
+```sh
+blender --background --python-exit-code 1 --python assets/build.py
+```
+
 ## Run on macOS or Linux
 
 Install Python 3.12 with pip, Make and a C++20 compiler. On macOS the compiler and Make ship with Xcode Command Line Tools. The first launch installs the runtime dependencies into a project-local virtual environment and compiles the physics engine.
