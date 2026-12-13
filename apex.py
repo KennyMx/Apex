@@ -21,6 +21,7 @@ from PySide6.QtWidgets import (
     QListWidget,
     QFrame,
 )
+from analysis_lap import braking_points, paired, brake_note
 from panels import Map, Graph, AI, REF
 from circuits import ROOT, SESSIONS, Circuit
 from evaluate import policy, simulate, compare, baseline, COLUMNS
@@ -327,6 +328,8 @@ class Window(QMainWindow):
         self.r = self.c.refs[self.key]
         for w in (self.map, self.graph):
             w.set_run(self.c, self.a, self.key)
+        self.zones = braking_points(self.a[:, 0], self.a[:, 6])
+        self.ref_zones = braking_points(self.map.dist, self.r[:, 6] * 100)
         self.time_ai.setText(lap_time(self.a[-1, 1]) if self.finish else "DNF")
         self.time_ref.setText(lap_time(self.r[-1, 0]))
         stats = compare(self.c, self.a, self.key)
@@ -365,16 +368,15 @@ class Window(QMainWindow):
         )
         row = self.a[np.searchsorted(self.a[:, 1], self.t).clip(0, len(self.a) - 1)]
         speed = row[4] - np.interp(s, self.map.dist, self.r[:, 4])
-        self.story.setText(
+        message = brake_note(s, self.zones, self.ref_zones, self.key)
+        pace = (
             f"At this distance Apex is {abs(speed):.0f} km/h "
             + ("slower" if speed < 0 else "faster")
-            + f" than {self.key}. "
-            + (
-                "Braking."
-                if row[6] > 5
-                else "On throttle." if row[5] > 5 else "Coasting."
-            )
+            + f" than {self.key}."
+            if abs(speed) > 0.5
+            else "Speeds match to within 1 km/h."
         )
+        self.story.setText(pace + " " + message)
         j = self.graph.mode + 4
         self.value.setText(f"APEX   {row[j]:.0f}")
         self.refval.setText(
@@ -396,9 +398,8 @@ class Window(QMainWindow):
     def braking(self):
         if self.a is None:
             return
-        starts = np.flatnonzero(np.diff((self.a[:, 6] > 15).astype(int)) > 0) + 1
-        if len(starts):
-            ds = self.a[starts, 0]
+        if len(self.zones):
+            ds = self.zones
             future = ds[ds > self.map.s + 70]
             self.seek(future[0] if len(future) else ds[0])
             self.view.setCurrentIndex(1)
@@ -483,7 +484,14 @@ class Window(QMainWindow):
             self, "Export simulation", self.c.name + ".csv", "CSV (*.csv)"
         )
         if path:
-            np.savetxt(path, self.a, delimiter=",", header=COLUMNS, comments="")
+            np.savetxt(
+                path,
+                paired(self.c, self.a, self.key),
+                delimiter=",",
+                header=COLUMNS
+                + f",{self.key}_time_s,ref_kmh,ref_throttle_pct,ref_brake_flag,ref_gear,ref_drs,gap_s,speed_difference_kmh",
+                comments="",
+            )
 
     def about(self):
         QMessageBox.information(
