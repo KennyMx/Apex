@@ -6,7 +6,7 @@ import ctypes as C, math
 import numpy as np
 import gymnasium as gym
 
-DEFAULT = (805.0, 2.02, 705000.0, 5.4, 1.52)
+DEFAULT = (805.0, 2.22, 705000.0, 6.4, 1.52)
 lib = C.CDLL(str(root / "sim.so"))
 ptr = C.c_void_p
 real = C.c_double
@@ -139,7 +139,7 @@ class Race(gym.Env):
             beta + 1.93 * self.s[8] / max(v, 5) + slip + 0.095 * (desired - self.s[8])
         ) / 0.48
         pedal = (
-            self.target[i] + float(a[1]) * min(5.0, 0.055 * self.target[i]) - v
+            self.target[i] + float(a[1]) * min(5.0, 0.044 * self.target[i]) - v
         ) / 1.4
         return max(-1, min(1, steer)), max(-1, min(1, pedal))
 
@@ -160,6 +160,7 @@ class Race(gym.Env):
         finish = self.s[6] - self.origin >= c.length and not crash
         reward = (
             (dist / (0.05 * self.target[i]) - 1) * 2
+            + 0.12 * command[1]
             - 0.009 * (self.s[7] - c.offsets[i]) ** 2
             - 0.03 * abs(command[0] - self.last[0])
         )
