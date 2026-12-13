@@ -20,7 +20,7 @@ def chase(view, p, w, h):
     forward = point(s + 3) - point(s - 3)
     forward /= max(0.001, np.linalg.norm(forward))
     right = np.array([forward[1], -forward[0]])
-    origin = xy - forward * 12
+    origin = xy - forward * 9
     z = np.interp(s, grid, c.height)
     slope = np.interp(s, grid, c.grade)
     horizon = h * 0.29
@@ -33,7 +33,7 @@ def chase(view, p, w, h):
         return (
             np.c_[
                 w * 0.5 + scale * (relative @ right),
-                horizon + scale * (3.85 + z - height + slope * (depth - 12)),
+                horizon + scale * (2.55 + z - height + slope * (depth - 9)),
             ],
             depth,
         )
@@ -85,54 +85,59 @@ def chase(view, p, w, h):
             if min(dep[j : j + 2]) > 2:
                 line(p, pts[j : j + 2], color, max(1, 42 / dep[j]))
 
-    # Open-wheel chassis in local longitudinal/lateral coordinates.
-    def vehicle(center, heading, level, color):
-        sideways = np.array([heading[1], -heading[0]])
+    # Express the road camera in each car's local coordinate system.
+    from vehicle import draw, motion
 
-        def part(x0, x1, y0, y1, hi, paint):
-            corners = np.array(
-                [
-                    center + heading * x + sideways * y
-                    for x, y in [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
-                ]
+    def vehicle(center, heading, level, reference):
+        left = np.array([-heading[1], heading[0]])
+        local = np.column_stack((heading, left))
+        eye = (origin - center) @ local
+        height = 2.55 + z - level
+        # Same pinhole transform as project(), including the grade adjustment.
+        transform = [
+            *(right @ local),
+            0,
+            *(slope * forward @ local),
+            -1,
+            *(forward @ local),
+            0,
+            *eye,
+            height - slope * 9,
+            focal,
+            w / 2,
+            horizon,
+        ]
+        pt, dep = project(center[None, :], level)
+        if dep[0] <= 3 or dep[0] > 190 or pt[0, 0] < -w * 0.5 or pt[0, 0] > 1.5 * w:
+            return
+        size = focal / dep[0]
+        p.setBrush(QColor(0, 0, 0, 100))
+        p.setPen(Qt.NoPen)
+        p.drawEllipse(QPointF(*pt[0]), size * 1.28, size * 0.82)
+        state = motion(view)
+        if reference:
+            state = (
+                view.ref_s / 0.36,
+                0,
+                np.interp(view.ref_s, view.dist, view.r[:, 8]),
             )
-            pts, d = project(corners, level + hi)
-            if min(d) > 2:
-                polygon(pts, paint)
+        draw(
+            p, w, h, transform, *state, reference=reference, scale=1 if reference else 2
+        )
 
-        for x in (-1.8, 1.65):
-            for y in (-0.83, 0.83):
-                part(x - 0.36, x + 0.36, y - 0.18, y + 0.18, 0.1, "#111417")
-                part(x - 0.36, x + 0.36, y - 0.18, y + 0.18, 0.66, "#1c2229")
-                part(x - 0.37, x - 0.36, y - 0.18, y + 0.18, 0.5, "#101317")
-                face = np.array(
-                    [
-                        center + heading * (x - 0.36) + sideways * (y + b)
-                        for b in [-0.18, 0.18, 0.18, -0.18]
-                    ]
-                )
-                pts, d = project(face, level + np.array([0.05, 0.05, 0.66, 0.66]))
-                if min(d) > 2:
-                    polygon(pts, "#11161b")
-        part(-2.4, 2.6, -0.22, 0.22, 0.38, color)
-        part(-1.6, 0.68, -0.66, 0.66, 0.5, color)
-        part(2.2, 2.5, -0.95, 0.95, 0.2, color)
-        part(-0.4, 0.45, -0.29, 0.29, 0.7, "#0a1018")
-        part(-0.18, 0.16, -0.15, 0.15, 0.85, "#f3e9be")
-        part(-1.97, -1.5, -0.21, 0.21, 0.89, "#131920")
-        part(-2.4, -1.95, -0.7, 0.7, 1.01, color)
-        part(-2.4, -2.32, -0.7, 0.7, 1.04, "#181d24")
-
-    if view.ref_s > s + 4:
-        j = min(999, np.searchsorted(view.dist, view.ref_s))
+    if view.ref_s > s + 3:
+        j = min(999, max(0, np.searchsorted(view.dist, view.ref_s) - 1))
         vector = view.r[j + 1, 1:3] - view.r[j, 1:3]
+        center = np.array(
+            [np.interp(view.ref_s, view.dist, view.r[:, k]) for k in (1, 2)]
+        )
         vehicle(
-            view.r[j, 1:3],
+            center,
             vector / max(0.01, np.linalg.norm(vector)),
             np.interp(view.ref_s, grid, c.height),
-            REF,
+            True,
         )
-    vehicle(xy, forward, z, AI)
+    vehicle(xy, forward, z, False)
     p.fillRect(QRectF(0, 0, w, 30), QColor("#c010171f"))
     text(
         p,

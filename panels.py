@@ -57,6 +57,9 @@ class View(QWidget):
     def set_run(self, c, a, key):
         self.c = c
         self.a = a
+        self.rolling = np.r_[
+            0, np.cumsum(np.diff(a[:, 1]) * (a[1:, 4] + a[:-1, 4]) / 7.2)
+        ]
         self.r = c.refs[key]
         self.key = key
         self.dist = np.linspace(0, c.length, len(self.r))
@@ -84,10 +87,38 @@ class View(QWidget):
 
 
 class Map(View):
+    garage = False
+    azimuth, elevation, magnification = -0.84, 0.37, 1.0
+
+    def mouseMoveEvent(self, event):
+        if not self.garage:
+            return super().mouseMoveEvent(event)
+        if event.buttons() & Qt.LeftButton and hasattr(self, "drag"):
+            d = event.position() - self.drag
+            self.azimuth -= d.x() * 0.01
+            self.elevation = min(1.56, max(0.035, self.elevation + d.y() * 0.009))
+            self.drag = event.position()
+            self.update()
+
+    def wheelEvent(self, event):
+        if self.garage:
+            self.magnification = min(
+                3.0, max(0.5, self.magnification * 1.001 ** event.angleDelta().y())
+            )
+            self.update()
+
+    def mouseDoubleClickEvent(self, event):
+        if self.garage:
+            self.azimuth, self.elevation, self.magnification = -0.84, 0.37, 1.0
+            self.update()
+
     chase = False
     detail = False
 
     def mousePressEvent(self, event):
+        if self.garage:
+            self.drag = event.position()
+            return
         if not self.chase and hasattr(self, "road"):
             i = np.argmin(
                 np.sum(
@@ -98,6 +129,10 @@ class Map(View):
             self.seek.emit(i * self.c.ds)
 
     def draw(self, p, w, h):
+        if self.garage:
+            from vehicle import garage
+
+            return garage(self, p, w, h)
         if self.chase:
             from camera import chase
 

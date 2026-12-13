@@ -193,7 +193,7 @@ class Window(QMainWindow):
         split.addWidget(frame, 7)
         self.map = Map()
         self.map.setMinimumSize(440, 230)
-        self.view = combo(["Circuit", "Corner detail", "Chase camera"])
+        self.view = combo(["Circuit", "Corner detail", "Chase camera", "3D garage"])
         self.view.currentIndexChanged.connect(self.zoom)
         self.sync = combo(["Same distance", "Same time"])
         self.sync.currentIndexChanged.connect(self.refresh)
@@ -393,6 +393,8 @@ class Window(QMainWindow):
     def zoom(self, index):
         self.map.detail = index == 1
         self.map.chase = index == 2
+        self.map.garage = index == 3
+        self.map.setCursor(Qt.OpenHandCursor if index == 3 else Qt.CrossCursor)
         self.map.update()
 
     def braking(self):
