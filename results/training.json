@@ -1,0 +1,146 @@
+[
+  {
+    "steps": 8192,
+    "laps": {
+      "Monza": 82.35,
+      "Spielberg": 65.85,
+      "Silverstone": 85.85,
+      "Suzuka": 87.55
+    }
+  },
+  {
+    "steps": 16384,
+    "laps": {
+      "Monza": 82.3,
+      "Spielberg": 65.8,
+      "Silverstone": 85.75,
+      "Suzuka": 87.5
+    }
+  },
+  {
+    "steps": 24576,
+    "laps": {
+      "Monza": 82.3,
+      "Spielberg": 65.75,
+      "Silverstone": 85.7,
+      "Suzuka": 87.45
+    }
+  },
+  {
+    "steps": 32768,
+    "laps": {
+      "Monza": 82.3,
+      "Spielberg": 65.7,
+      "Silverstone": 85.7,
+      "Suzuka": 87.45
+    }
+  },
+  {
+    "steps": 40960,
+    "laps": {
+      "Monza": 82.25,
+      "Spielberg": 65.65,
+      "Silverstone": 85.55,
+      "Suzuka": 87.4
+    }
+  },
+  {
+    "steps": 49152,
+    "laps": {
+      "Monza": 82.25,
+      "Spielberg": 65.7,
+      "Silverstone": 85.65,
+      "Suzuka": 87.4
+    }
+  },
+  {
+    "steps": 57344,
+    "laps": {
+      "Monza": 82.2,
+      "Spielberg": 65.6,
+      "Silverstone": 85.55,
+      "Suzuka": 87.35
+    }
+  },
+  {
+    "steps": 65536,
+    "laps": {
+      "Monza": null,
+      "Spielberg": 65.6,
+      "Silverstone": 85.5,
+      "Suzuka": 87.25
+    }
+  },
+  {
+    "steps": 73728,
+    "laps": {
+      "Monza": 82.15,
+      "Spielberg": 65.6,
+      "Silverstone": 85.55,
+      "Suzuka": 87.3
+    }
+  },
+  {
+    "steps": 81920,
+    "laps": {
+      "Monza": 82.2,
+      "Spielberg": 65.65,
+      "Silverstone": 85.5,
+      "Suzuka": 87.25
+    }
+  },
+  {
+    "steps": 90112,
+    "laps": {
+      "Monza": 82.1,
+      "Spielberg": 65.55,
+      "Silverstone": 85.45,
+      "Suzuka": 87.2
+    }
+  },
+  {
+    "steps": 98304,
+    "laps": {
+      "Monza": 82.05,
+      "Spielberg": 65.55,
+      "Silverstone": 85.4,
+      "Suzuka": 87.15
+    }
+  },
+  {
+    "steps": 106496,
+    "laps": {
+      "Monza": 82.05,
+      "Spielberg": 65.55,
+      "Silverstone": 85.35,
+      "Suzuka": 87.15
+    }
+  },
+  {
+    "steps": 114688,
+    "laps": {
+      "Monza": 82.1,
+      "Spielberg": 65.55,
+      "Silverstone": 85.4,
+      "Suzuka": 87.15
+    }
+  },
+  {
+    "steps": 122880,
+    "laps": {
+      "Monza": 81.95,
+      "Spielberg": 65.45,
+      "Silverstone": 85.2,
+      "Suzuka": 86.95
+    }
+  },
+  {
+    "steps": 131072,
+    "laps": {
+      "Monza": null,
+      "Spielberg": 65.45,
+      "Silverstone": 85.15,
+      "Suzuka": 86.95
+    }
+  }
+]
